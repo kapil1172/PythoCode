@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Code2, Flame, Pause, Play, Zap } from "lucide-react";
+import { ArrowRight, Code2, Flame, Zap } from "lucide-react";
 import { useProgress } from "@/components/learning/progress-provider";
 import { Button } from "@/components/ui/button";
 import { AUTHORED_LESSONS } from "@/data/curriculum";
@@ -17,7 +17,6 @@ export const Route = createFileRoute("/")({
 function HomePage() {
   const { state, loaded, setName, setDailyGoal } = useProgress();
   const [nameDraft, setNameDraft] = useState("");
-  const [paused, setPaused] = useState(false);
   if (!loaded) return <div className="page-container"><p className="text-muted-foreground">Loading…</p></div>;
   if (!state.welcome?.completed) return <WelcomeScreen />;
   const count = AUTHORED_LESSONS.filter((lesson) => state.completedLessons[lesson.id]).length;
@@ -34,8 +33,7 @@ function HomePage() {
         <div className="mt-8 flex flex-wrap gap-3"><Link className="quest-cta" to="/learn/$lessonId" params={{ lessonId: lesson.id }}>{started ? "Continue lesson" : "Start your first lesson"}<ArrowRight aria-hidden="true" /></Link><Button asChild variant="secondary" size="lg"><Link to="/code">Try the playground</Link></Button></div>
         {!state.name ? <form className="mt-7 flex max-w-sm gap-2" onSubmit={(event) => { event.preventDefault(); if (nameDraft.trim()) setName(nameDraft.trim()); }}><label htmlFor="home-name" className="sr-only">Your name (optional)</label><input id="home-name" maxLength={40} value={nameDraft} onChange={(event) => setNameDraft(event.target.value)} placeholder="Add your name (optional)" className="min-w-0 flex-1 rounded-lg border bg-background text-foreground px-3 py-2 text-sm placeholder:text-muted-foreground focus:outline-hidden focus:ring-2 focus:ring-ring" /><Button variant="secondary" type="submit" disabled={!nameDraft.trim()}>Save name</Button></form> : null}
       </div>
-      <div className={`code-orbit ${paused ? "is-paused" : ""}`} aria-hidden="true"><div className="orbit-ring orbit-ring-outer" /><div className="orbit-ring orbit-ring-inner" /><div className="orbit-core"><Code2 className="size-12" /></div><span className="orbit-chip orbit-chip-one font-mono">print("hello")</span><span className="orbit-chip orbit-chip-two font-mono">hello<span className="ml-3 text-success">✓</span></span><span className="orbit-dot" /></div>
-      <Button variant="ghost" size="icon-sm" className="hero-motion-toggle absolute right-3 bottom-3 z-10 text-primary-foreground" aria-label={paused ? "Play hero animation" : "Pause hero animation"} onClick={() => setPaused(!paused)}>{paused ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}</Button>
+      <div className="code-orbit" aria-hidden="true"><div className="orbit-ring orbit-ring-outer" /><div className="orbit-ring orbit-ring-inner" /><div className="orbit-core"><Code2 className="size-12" /></div><span className="orbit-chip orbit-chip-one font-mono">print("hello")</span><span className="orbit-chip orbit-chip-two font-mono">hello<span className="ml-3 text-success">✓</span></span><span className="orbit-dot" /></div>
     </section>
 
     <section className="mt-7 grid grid-cols-3 gap-3 sm:gap-5" aria-label="Learning summary">

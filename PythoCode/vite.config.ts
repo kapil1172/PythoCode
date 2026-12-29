@@ -17,7 +17,12 @@ export default defineConfig({
     tsconfigPaths(),
     tailwindcss(),
     tanstackStart({ server: { entry: "server" } }),
-    nitro({ routeRules: { "/**": { headers: isolation } } }),
+    nitro({
+      routeRules: {
+        "/**": { headers: isolation },
+        "/pyodide/**": { headers: { ...isolation, "Cache-Control": "public, max-age=31536000, immutable" } },
+      },
+    }),
     viteReact(),
   ],
 });

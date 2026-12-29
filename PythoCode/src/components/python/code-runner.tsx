@@ -143,7 +143,7 @@ export function CodeRunner({
   );
 
   const output = (
-    <div className="min-w-0 rounded-md border bg-card p-4" aria-live="polite" aria-atomic="false">
+    <div className="output-panel game-card min-w-0 p-4" aria-live="polite" aria-atomic="false">
       <div className="flex items-center justify-between gap-3 border-b pb-3">
         <h3 className="text-sm font-semibold">Output</h3>
         {runState === "preparing" ? <span className="text-xs text-muted-foreground">Preparing Python…</span> : null}
@@ -170,7 +170,7 @@ export function CodeRunner({
 
   return (
     <section className="space-y-4" aria-label={playground ? "Python playground" : "Runnable Python example"}>
-      <div className={playground ? "grid gap-5 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]" : "space-y-4"}>
+      <div className={playground ? "playground grid gap-5 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]" : "space-y-4"}>
         {editor}
         {output}
       </div>

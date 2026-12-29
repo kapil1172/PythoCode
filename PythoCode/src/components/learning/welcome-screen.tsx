@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowLeft, ArrowRight, Braces, Check, Code2, Pause, Play } from "lucide-react";
+import { ArrowLeft, ArrowRight, Braces, Check, Code2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PythonReadiness } from "@/components/python/python-readiness";
 import { useProgress } from "./progress-provider";
@@ -13,11 +13,10 @@ export function WelcomeScreen() {
   const [motivation, setMotivation] = useState("");
   const [experience, setExperience] = useState("");
   const [goal, setGoal] = useState<20 | 50 | 100>(state.dailyGoal);
-  const [paused, setPaused] = useState(false);
   const finish = () => finishWelcome(motivation, experience, goal);
   const options = step === 1 ? MOTIVATIONS : EXPERIENCES;
   const selected = step === 1 ? motivation : experience;
-  return <div className={`welcome-screen ${paused ? "is-paused" : ""}`}>
+  return <div className="welcome-screen">
     <header className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-7 sm:px-10">
       <span className="text-xl font-semibold tracking-tight">PythoCode<span className="text-primary">.</span></span>
       <Button variant="ghost" size="sm" onClick={finish}>{step === 0 ? "Skip to Home" : "Skip setup"}<ArrowRight aria-hidden="true" /></Button>
@@ -50,6 +49,6 @@ export function WelcomeScreen() {
         <div className="welcome-float absolute -bottom-6 left-6 rounded-full border bg-card px-5 py-3 text-sm font-medium"><span className="mr-2 text-success">✓</span>Idea → code</div>
       </div>
     </main>
-    <footer className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-7 text-xs text-muted-foreground sm:px-10"><span>No installs. Just Python.</span><Button variant="ghost" size="icon-sm" aria-label={paused ? "Play welcome animation" : "Pause welcome animation"} onClick={() => setPaused(!paused)}>{paused ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}</Button></footer>
+    <footer className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-7 text-xs text-muted-foreground sm:px-10"><span>No installs. Just Python.</span></footer>
   </div>;
 }

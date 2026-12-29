@@ -3,7 +3,7 @@ import { Download, Moon, RotateCcw, Sun, Upload } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { useProgress } from "@/components/learning/progress-provider";
-import { THEMES } from "@/lib/progress/types";
+import { THEMES, isDarkTheme } from "@/lib/progress/types";
 import type { DailyGoal } from "@/lib/progress/types";
 
 interface SettingsDialogProps {
@@ -56,7 +56,7 @@ export function SettingsDialog({ open, onOpenChange }: SettingsDialogProps) {
       <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-xl">
         <DialogHeader>
           <DialogTitle>Settings</DialogTitle>
-          <DialogDescription>Make PythoCode yours.</DialogDescription>
+          <DialogDescription className="sr-only">Name, theme, daily goal and data.</DialogDescription>
         </DialogHeader>
         <div className="space-y-6">
           <section>
@@ -68,8 +68,13 @@ export function SettingsDialog({ open, onOpenChange }: SettingsDialogProps) {
           </section>
           <section>
             <h3 className="text-sm font-semibold">Theme</h3>
-            <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">
-              {THEMES.map((theme) => <Button key={theme.id} variant={state.theme === theme.id ? "default" : "outline"} onClick={() => setTheme(theme.id)} aria-pressed={state.theme === theme.id}>{theme.dark ? <Moon aria-hidden="true" /> : <Sun aria-hidden="true" />}{theme.label}</Button>)}
+            <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
+              {THEMES.filter((theme) => theme.id !== "dark").map((theme) => {
+                const isDefault = theme.id === "light";
+                const active = state.theme === theme.id || (isDefault && state.theme === "dark");
+                const dark = isDefault ? isDarkTheme(state.theme) : theme.dark;
+                return <Button key={theme.id} variant={active ? "default" : "outline"} onClick={() => setTheme(isDefault && isDarkTheme(state.theme) ? "dark" : theme.id)} aria-pressed={active}>{dark ? <Moon aria-hidden="true" /> : <Sun aria-hidden="true" />}{isDefault ? "Default" : theme.label}</Button>;
+              })}
             </div>
           </section>
           <section>

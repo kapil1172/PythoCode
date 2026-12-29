@@ -1,5 +1,5 @@
 /* Classic worker: served unchanged in native preview and production. Protocol: src/lib/python/types.ts. */
-const PYODIDE_INDEX = "https://cdn.jsdelivr.net/pyodide/v0.28.3/full/";
+const PYODIDE_INDEX = self.location.origin + "/pyodide/0.28.3/";
 let runtime;
 let loading;
 let activeId = "";

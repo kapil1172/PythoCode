@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as CodeRouteImport } from './routes/code'
 import { Route as LearnRouteImport } from './routes/learn'
 import { Route as PracticeRouteImport } from './routes/practice'
+import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as ProgressRouteImport } from './routes/progress'
 import { Route as LearnIndexRouteImport } from './routes/learn.index'
 import { Route as LearnLessonIdRouteImport } from './routes/learn.$lessonId'
@@ -37,6 +38,11 @@ const PracticeRoute = PracticeRouteImport.update({
   path: '/practice',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProfileRoute = ProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProgressRoute = ProgressRouteImport.update({
   id: '/progress',
   path: '/progress',
@@ -58,6 +64,7 @@ export interface FileRoutesByFullPath {
   '/code': typeof CodeRoute
   '/learn': typeof LearnRouteWithChildren
   '/practice': typeof PracticeRoute
+  '/profile': typeof ProfileRoute
   '/progress': typeof ProgressRoute
   '/learn/$lessonId': typeof LearnLessonIdRoute
   '/learn/': typeof LearnIndexRoute
@@ -66,6 +73,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/code': typeof CodeRoute
   '/practice': typeof PracticeRoute
+  '/profile': typeof ProfileRoute
   '/progress': typeof ProgressRoute
   '/learn/$lessonId': typeof LearnLessonIdRoute
   '/learn': typeof LearnIndexRoute
@@ -76,6 +84,7 @@ export interface FileRoutesById {
   '/code': typeof CodeRoute
   '/learn': typeof LearnRouteWithChildren
   '/practice': typeof PracticeRoute
+  '/profile': typeof ProfileRoute
   '/progress': typeof ProgressRoute
   '/learn/$lessonId': typeof LearnLessonIdRoute
   '/learn/': typeof LearnIndexRoute
@@ -87,17 +96,26 @@ export interface FileRouteTypes {
     | '/code'
     | '/learn'
     | '/practice'
+    | '/profile'
     | '/progress'
     | '/learn/$lessonId'
     | '/learn/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/code' | '/practice' | '/progress' | '/learn/$lessonId' | '/learn'
+  to:
+    | '/'
+    | '/code'
+    | '/practice'
+    | '/profile'
+    | '/progress'
+    | '/learn/$lessonId'
+    | '/learn'
   id:
     | '__root__'
     | '/'
     | '/code'
     | '/learn'
     | '/practice'
+    | '/profile'
     | '/progress'
     | '/learn/$lessonId'
     | '/learn/'
@@ -108,6 +126,7 @@ export interface RootRouteChildren {
   CodeRoute: typeof CodeRoute
   LearnRoute: typeof LearnRouteWithChildren
   PracticeRoute: typeof PracticeRoute
+  ProfileRoute: typeof ProfileRoute
   ProgressRoute: typeof ProgressRoute
 }
 
@@ -139,6 +158,13 @@ declare module '@tanstack/react-router' {
       path: '/practice'
       fullPath: '/practice'
       preLoaderRoute: typeof PracticeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profile': {
+      id: '/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ProfileRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/progress': {
@@ -182,6 +208,7 @@ const rootRouteChildren: RootRouteChildren = {
   CodeRoute: CodeRoute,
   LearnRoute: LearnRouteWithChildren,
   PracticeRoute: PracticeRoute,
+  ProfileRoute: ProfileRoute,
   ProgressRoute: ProgressRoute,
 }
 export const routeTree = rootRouteImport

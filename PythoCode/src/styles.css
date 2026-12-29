@@ -337,3 +337,33 @@ button[data-slot], .btn-3d, .inline-flex.bg-primary { border-radius: 14px; font-
 .node.current { background: var(--sun); border-color: var(--sun); color: #2b2100; box-shadow: 0 7px 0 var(--sun-deep), 0 0 0 10px color-mix(in oklab, var(--sun) 35%, transparent); }
 .node:focus-visible { outline: 3px solid var(--ring); outline-offset: 5px; }
 .node-label { position: absolute; top: 50%; translate: 0 -50%; width: calc(50% - 30px); font-weight: 800; font-size: .875rem; line-height: 1.35; }
+
+/* Texture */
+body { background-image: radial-gradient(color-mix(in oklab, var(--primary) 22%, transparent) 1.2px, transparent 1.6px), radial-gradient(60rem 40rem at 100% 0, color-mix(in oklab, var(--primary) 16%, transparent), transparent 70%), radial-gradient(50rem 40rem at 0 100%, color-mix(in oklab, var(--snake) 16%, transparent), transparent 70%); background-size: 22px 22px, auto, auto; background-attachment: fixed; }
+.min-h-screen.bg-background { background: transparent; }
+.quest-hero { background-image: repeating-linear-gradient(45deg, #ffffff0d 0 14px, transparent 14px 28px), radial-gradient(30rem 20rem at 85% 0, #ffffff40, transparent 70%); }
+.game-card { background-image: linear-gradient(160deg, color-mix(in oklab, var(--primary) 9%, transparent), transparent 55%); }
+.avatar { display: grid; place-items: center; flex-shrink: 0; border-radius: 30%; background: var(--sun); color: #2b2100; font-family: "Fredoka", sans-serif; font-weight: 700; box-shadow: 0 4px 0 var(--sun-deep); }
+/* Motion */
+.page-enter .page-container > * { animation: pop-in .5s cubic-bezier(.2, 1.4, .4, 1) backwards; }
+.page-enter .page-container > :nth-child(2) { animation-delay: .08s; }
+.page-enter .page-container > :nth-child(3) { animation-delay: .16s; }
+.page-enter .page-container > :nth-child(n+4) { animation-delay: .24s; }
+.lift, section.game-card, [aria-label="Learning summary"] > div { transition: translate .2s, rotate .2s, border-color .2s; }
+.lift:hover, section.game-card:hover, [aria-label="Learning summary"] > div:hover { translate: 0 -5px; rotate: -.5deg; border-color: var(--primary); }
+.quest-cta { position: relative; overflow: hidden; }
+.quest-cta::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, #fffa 50%, transparent 60%); translate: -100% 0; animation: shine 3.5s ease-in-out infinite; pointer-events: none; }
+.meter > div { background-image: repeating-linear-gradient(45deg, #ffffff38 0 8px, transparent 8px 16px); background-size: 22.6px 22.6px; animation: stripes 1.2s linear infinite; }
+.node { transition: scale .2s; animation: pop-in .5s cubic-bezier(.2, 1.6, .4, 1) backwards; }
+.node:hover { scale: 1.14; }
+.node.current { animation: bob 1.6s ease-in-out infinite; }
+.flame { display: inline-block; animation: flicker 1.4s ease-in-out infinite; }
+@keyframes pop-in { from { opacity: 0; scale: .92; translate: 0 18px; } }
+@keyframes shine { 0%, 60% { translate: -100% 0; } 100% { translate: 100% 0; } }
+@keyframes stripes { to { background-position: 22.6px 0; } }
+@keyframes bob { 50% { margin-top: -10px; } }
+@keyframes flicker { 50% { scale: 1.25; rotate: 6deg; } }
+/* Roomy playground */
+.playground .code-editor .cm-editor, .playground .code-editor .cm-gutter, .playground .code-editor .cm-content { min-height: max(440px, calc(100svh - 290px)); }
+.playground .output-panel { min-height: max(490px, calc(100svh - 240px)); }
+.playground .output-panel pre { max-height: 60svh; }

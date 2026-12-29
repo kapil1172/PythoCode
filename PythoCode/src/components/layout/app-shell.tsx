@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
-import { Braces, Code2, Home, LineChart, Moon, Settings, Sun, Target } from "lucide-react";
+import { Braces, Code2, Home, LineChart, Moon, Settings, Sun, Target, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SettingsDialog } from "./settings-dialog";
 import { totalXp } from "@/lib/progress/rules";
@@ -12,8 +12,9 @@ const NAV_ITEMS = [
   { to: "/", label: "Home", icon: Home },
   { to: "/learn", label: "Learn", icon: Braces },
   { to: "/code", label: "Code", icon: Code2 },
-  { to: "/practice", label: "Practice", icon: Target },
+  { to: "/practice", label: "Practice", icon: Target, User },
   { to: "/progress", label: "Progress", icon: LineChart },
+  { to: "/profile", label: "Profile", icon: User },
 ] as const;
 
 export function AppShell({ children }: { children: ReactNode }) {
@@ -31,7 +32,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const xp = totalXp(state);
 
   const nav = (mobile = false) => (
-    <nav aria-label="Main navigation" className={mobile ? "grid grid-cols-5" : "space-y-1"}>
+    <nav aria-label="Main navigation" className={mobile ? "grid grid-cols-6" : "space-y-1"}>
       {NAV_ITEMS.map(({ to, label, icon: Icon }) => (
         <Link key={to} to={to} activeOptions={{ exact: to === "/" }} className={mobile ? "flex min-h-14 flex-col items-center justify-center gap-1 rounded-xl px-1 text-[0.65rem] font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring" : "flex items-center gap-3 rounded-xl px-3 py-3 text-base font-extrabold text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"} activeProps={{ className: mobile ? "bg-accent text-accent-foreground" : "bg-accent text-accent-foreground" }}>
           <Icon className={mobile ? "size-4" : "size-4"} aria-hidden="true" />
@@ -51,7 +52,10 @@ export function AppShell({ children }: { children: ReactNode }) {
           <span className="text-lg font-semibold tracking-tight">PythoCode</span>
         </Link>
         <div className="mt-8">{nav()}</div>
-        <div className="game-card mt-6 p-3 text-sm font-bold"><p className="display text-lg">Level {Math.floor(xp / 100) + 1}</p><div className="meter mt-2"><div style={{ width: `${xp % 100}%` }} /></div><p className="mt-2 text-muted-foreground">{100 - (xp % 100)} XP to next level</p><p className="mt-1">🔥 {state.streak.current} day streak</p></div>
+        <Link to="/profile" className="game-card lift mt-6 flex items-center gap-3 p-3">
+          <span className="avatar size-11 text-lg">{(state.name || "P").charAt(0).toUpperCase()}</span>
+          <span className="min-w-0"><span className="display block truncate">{state.name || "Your profile"}</span><span className="block text-xs font-bold text-muted-foreground">Level {Math.floor(xp / 100) + 1} · <span className="flame">🔥</span> {state.streak.current}</span></span>
+        </Link>
         <div className="mt-auto space-y-2 border-t pt-4">
           <Button variant="ghost" className="w-full justify-start" onClick={() => setTheme(nextTheme)} aria-label={`Switch to ${nextTheme} theme`}>
             {isDarkTheme(state.theme) ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}<span>{isDarkTheme(state.theme) ? "Light theme" : "Dark theme"}</span>
@@ -67,7 +71,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <Button variant="ghost" size="icon-sm" onClick={() => setSettingsOpen(true)} aria-label="Open settings"><Settings aria-hidden="true" /></Button>
           </div>
         </header>
-        <main>{children}</main>
+        <main key={location.pathname} className="page-enter">{children}</main>
         <div className="fixed inset-x-0 bottom-0 z-30 border-t bg-background/95 px-2 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden">{nav(true)}</div>
       </div>
       <SettingsDialog open={settingsOpen} onOpenChange={setSettingsOpen} />
