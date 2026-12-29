@@ -367,3 +367,6 @@ body { background-image: radial-gradient(color-mix(in oklab, var(--primary) 22%,
 .playground .code-editor .cm-editor, .playground .code-editor .cm-gutter, .playground .code-editor .cm-content { min-height: max(440px, calc(100svh - 290px)); }
 .playground .output-panel { min-height: max(490px, calc(100svh - 240px)); }
 .playground .output-panel pre { max-height: 60svh; }
+.bar { border-radius: 10px 10px 4px 4px; background: var(--primary); transform-origin: bottom; animation: grow .7s cubic-bezier(.2, 1.4, .4, 1) backwards; }
+.bar[data-goal="true"] { background: var(--snake); }
+@keyframes grow { from { scale: 1 0; } }
