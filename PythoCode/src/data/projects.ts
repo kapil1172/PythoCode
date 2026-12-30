@@ -13,7 +13,6 @@ export interface Project {
   level: string;
   estimatedMinutes: number;
   requirements: string[];
-  starterCode: string;
   milestones: ProjectMilestone[];
   notes: string[];
 }
@@ -32,7 +31,6 @@ export const PROJECTS: Project[] = [
       "Print a line that mentions the hobby: I love coding.",
       "Add a border line of 20 equals signs before and after the message.",
     ],
-    starterCode: "# Greeting Card\n# Create your variables, then print a bordered greeting.\n",
     milestones: [
       {
         id: "details",
@@ -78,7 +76,6 @@ export const PROJECTS: Project[] = [
       "Print Access denied when the credentials are wrong.",
       "Test with the given values: the expected output is Access granted.",
     ],
-    starterCode: "# Login Check\n# Create the three variables, then decide the right message.\n",
     milestones: [
       {
         id: "inputs",
@@ -124,8 +121,6 @@ export const PROJECTS: Project[] = [
       "Print total at the end (it should be 15).",
       "Expected output: 3, 2, 1, 15 — each on its own line.",
     ],
-    starterCode:
-      "# Countdown & Sum\n# Loops are covered in Level 3. Try them here with the hints.\n",
     milestones: [
       {
         id: "countdown",

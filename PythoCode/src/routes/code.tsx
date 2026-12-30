@@ -53,14 +53,7 @@ function CodePage() {
           >
             Sample programs
           </label>
-          <Select
-            value={sampleId}
-            onValueChange={(value) => {
-              setSampleId(value);
-              const next = PLAYGROUND_SAMPLES.find((item) => item.id === value);
-              if (next) setPlaygroundCode(next.code);
-            }}
-          >
+          <Select value={sampleId} onValueChange={setSampleId}>
             <SelectTrigger id="sample-programs" aria-label="Sample programs">
               <SelectValue placeholder="Choose a sample" />
             </SelectTrigger>
@@ -77,12 +70,24 @@ function CodePage() {
       <div className="mt-4">
         <PythonReadiness />
       </div>
+      {sample ? (
+        <div className="mt-4 rounded-md border bg-secondary/60 px-4 py-3">
+          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+            Example code to type
+          </p>
+          <pre className="output-scroll mt-2 overflow-auto font-mono text-xs leading-5 text-foreground">
+            <code>{sample.code}</code>
+          </pre>
+          <p className="mt-2 text-xs text-muted-foreground">
+            Type this example into the editor yourself, then press Run.
+          </p>
+        </div>
+      ) : null}
       <div className="mt-6">
         <CodeRunner
-          initialCode={sample?.code ?? ""}
+          initialCode=""
           code={state.playgroundCode}
           onCodeChange={setPlaygroundCode}
-          resetKey={sampleId}
           placeholder="# Write your Python code here, then press Run"
           ariaLabel="Python playground editor"
           playground

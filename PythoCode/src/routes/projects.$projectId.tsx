@@ -72,7 +72,7 @@ function ProjectWorkspace({ project }: { project: Project }) {
   ).length;
   const allDone = doneCount === project.milestones.length;
   const completed = Boolean(progress?.completedAt);
-  const code = progress?.code ?? project.starterCode;
+  const code = progress?.code ?? "";
 
   const handleSuccess = () => {
     if (completedIds.includes(active.id)) return;
@@ -249,7 +249,7 @@ function ProjectWorkspace({ project }: { project: Project }) {
           </section>
           <div className="mt-4">
             <CodeRunner
-              initialCode={project.starterCode}
+              initialCode=""
               code={code}
               onCodeChange={(next) => setProjectCode(project.id, next)}
               testCode={active.tests}

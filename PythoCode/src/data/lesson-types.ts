@@ -14,7 +14,7 @@ export interface ExplainStep extends StepBase {
   paragraphs: string[];
 }
 
-/** A demonstration: prewritten code the learner reads, edits, and runs. */
+/** A demonstration: example code shown for the learner to type and run. */
 export interface CodeStep extends StepBase {
   type: "code";
   introduction: string;

@@ -63,7 +63,10 @@ export function CodeRunner({
   const currentCode = code ?? internalCode;
   currentCodeRef.current = currentCode;
   const busy = runState === "preparing" || runState === "running" || runState === "input";
-  const hasCode = currentCode.trim().length > 0;
+  const hasCode = currentCode.split(/\r?\n/).some((line) => {
+    const trimmed = line.trim();
+    return trimmed.length > 0 && !trimmed.startsWith("#");
+  });
 
   useEffect(() => {
     if (runId.current) pythonExecutionService.stop(runId.current);
