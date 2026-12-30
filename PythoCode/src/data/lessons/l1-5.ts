@@ -35,8 +35,9 @@ export const lesson: Lesson = {
       id: "example-2",
       type: "code",
       title: "Case matters",
-      introduction: "Python treats these as two different names because their capital letters differ.",
-      code: 'score = 8\nScore = 12\nprint(score)\nprint(Score)',
+      introduction:
+        "Python treats these as two different names because their capital letters differ.",
+      code: "score = 8\nScore = 12\nprint(score)\nprint(Score)",
       explanation: [
         "score and Score are separate variables.",
         "The lowercase name still holds 8; the capitalised name holds 12.",
@@ -52,14 +53,30 @@ export const lesson: Lesson = {
       prompt: "What will this program print?",
       code: 'user_name = "Lin"\nUser_name = "Sam"\nprint(user_name)',
       options: [
-        { id: "a", text: "Lin", feedback: "Correct. The lowercase user_name refers to Lin; capitalisation makes the other name different." },
-        { id: "b", text: "Sam", feedback: "Sam belongs to User_name with a capital U, not the lowercase name used in print()." },
-        { id: "c", text: "Lin\nSam", feedback: "Only user_name is printed. The other variable is never used in a print instruction." },
+        {
+          id: "a",
+          text: "Lin",
+          feedback:
+            "Correct. The lowercase user_name refers to Lin; capitalisation makes the other name different.",
+        },
+        {
+          id: "b",
+          text: "Sam",
+          feedback:
+            "Sam belongs to User_name with a capital U, not the lowercase name used in print().",
+        },
+        {
+          id: "c",
+          text: "Lin\nSam",
+          feedback:
+            "Only user_name is printed. The other variable is never used in a print instruction.",
+        },
       ],
       answerId: "a",
       hint: "Compare the capital letters in the assignment and in print().",
       solution: "Lin",
-      explanation: "Python names are case-sensitive, so the exact spelling and capitalisation must match.",
+      explanation:
+        "Python names are case-sensitive, so the exact spelling and capitalisation must match.",
     },
     {
       id: "check",
@@ -67,9 +84,24 @@ export const lesson: Lesson = {
       title: "Choose a valid name",
       prompt: "Which name follows Python's variable naming rules?",
       options: [
-        { id: "a", text: "favorite_color", feedback: "Correct. It uses lowercase letters and an underscore, and it describes the value." },
-        { id: "b", text: "2nd_color", feedback: "A variable name cannot start with a digit. Put the digit elsewhere, such as color2." },
-        { id: "c", text: "favorite color", feedback: "Spaces are not allowed inside a variable name. Use an underscore: favorite_color." },
+        {
+          id: "a",
+          text: "favorite_color",
+          feedback:
+            "Correct. It uses lowercase letters and an underscore, and it describes the value.",
+        },
+        {
+          id: "b",
+          text: "2nd_color",
+          feedback:
+            "A variable name cannot start with a digit. Put the digit elsewhere, such as color2.",
+        },
+        {
+          id: "c",
+          text: "favorite color",
+          feedback:
+            "Spaces are not allowed inside a variable name. Use an underscore: favorite_color.",
+        },
       ],
       answerId: "a",
       hint: "Look for a name with no spaces and no digit at the beginning.",
@@ -80,12 +112,17 @@ export const lesson: Lesson = {
       id: "try",
       type: "try",
       title: "Name a value clearly",
-      prompt: "Create favorite_language with the value Python, then print it.",
-      starterCode: 'favorite_language = "Python"\nprint(favorite_language)',
-      tests: 'assert __user_globals["favorite_language"] == "Python", "favorite_language should contain Python"\nassert __captured_output.strip() == "Python", "Print favorite_language"',
+      prompt:
+        "Create favorite_language with the value Python, then print it. Type both lines yourself.",
+      starterCode: "",
+      placeholder: "# Create favorite_language\n# Then print it",
+      syntaxReference: 'my_variable = "value"\nprint(my_variable)',
+      tests:
+        'assert __user_globals["favorite_language"] == "Python", "favorite_language should contain Python"\nassert __captured_output.strip() == "Python", "Print favorite_language"',
       hint: "Use an underscore between favorite and language, and keep the spelling identical in both lines.",
       solution: 'favorite_language = "Python"\nprint(favorite_language)',
-      explanation: "The name describes the value, follows snake_case, and is spelled consistently when it is used.",
+      explanation:
+        "The name describes the value, follows snake_case, and is spelled consistently when it is used.",
       expectedOutput: "Python",
     },
     {

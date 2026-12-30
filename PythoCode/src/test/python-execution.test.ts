@@ -8,15 +8,41 @@ class TestWorker {
   onerror?: () => void;
   postMessage = vi.fn();
   terminate = vi.fn();
-  constructor(public url: string) { TestWorker.instances.push(this); }
-  send(data: WorkerResponse) { this.onmessage?.({ data } as MessageEvent<WorkerResponse>); }
+  constructor(public url: string) {
+    TestWorker.instances.push(this);
+  }
+  send(data: WorkerResponse) {
+    this.onmessage?.({ data } as MessageEvent<WorkerResponse>);
+  }
 }
 function callbacks(): PythonRunCallbacks {
-  return { onStatus: vi.fn(), onStdout: vi.fn(), onStderr: vi.fn(), onDone: vi.fn(), onError: vi.fn(), onStopped: vi.fn(), onInput: vi.fn() };
+  return {
+    onStatus: vi.fn(),
+    onStdout: vi.fn(),
+    onStderr: vi.fn(),
+    onDone: vi.fn(),
+    onError: vi.fn(),
+    onStopped: vi.fn(),
+    onInput: vi.fn(),
+  };
 }
 describe("Python execution", () => {
-  beforeEach(() => { vi.useFakeTimers(); TestWorker.instances = []; vi.stubGlobal("Worker", TestWorker); vi.stubGlobal("URL", class extends URL { static override createObjectURL = vi.fn(() => "blob:python-worker"); static override revokeObjectURL = vi.fn(); }); });
-  afterEach(() => { vi.unstubAllGlobals(); vi.useRealTimers(); });
+  beforeEach(() => {
+    vi.useFakeTimers();
+    TestWorker.instances = [];
+    vi.stubGlobal("Worker", TestWorker);
+    vi.stubGlobal(
+      "URL",
+      class extends URL {
+        static override createObjectURL = vi.fn(() => "blob:python-worker");
+        static override revokeObjectURL = vi.fn();
+      },
+    );
+  });
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.useRealTimers();
+  });
   it("loads the same static worker in preview and production", () => {
     new PythonExecutionService().run({ code: 'print("Hello, Python")', mode: "run" }, callbacks());
     expect(TestWorker.instances[0]?.url).toBe("blob:python-worker");
@@ -24,7 +50,8 @@ describe("Python execution", () => {
   });
   it("prepares once before code runs and reuses the ready worker", () => {
     const service = new PythonExecutionService();
-    service.prepare(); service.prepare();
+    service.prepare();
+    service.prepare();
     const worker = TestWorker.instances[0]!;
     expect(worker.postMessage).toHaveBeenCalledExactlyOnceWith({ type: "prepare" });
     expect(service.getPreparation()).toBe("loading");
@@ -47,7 +74,8 @@ describe("Python execution", () => {
     expect(service.getPreparation()).toBe("ready");
   });
   it("waits for console input without timing out or replaying code", () => {
-    const service = new PythonExecutionService(); const cb = callbacks();
+    const service = new PythonExecutionService();
+    const cb = callbacks();
     const id = service.run({ code: 'input("Name? ")', mode: "run" }, cb);
     const worker = TestWorker.instances[0]!;
     worker.send({ type: "status", id, status: "running" });
@@ -60,7 +88,8 @@ describe("Python execution", () => {
     expect(worker.postMessage).toHaveBeenCalledTimes(2);
   });
   it("terminates an infinite run after five seconds and recreates the worker", () => {
-    const service = new PythonExecutionService(); const cb = callbacks();
+    const service = new PythonExecutionService();
+    const cb = callbacks();
     const id = service.run({ code: "while True: pass", mode: "run" }, cb);
     const worker = TestWorker.instances[0]!;
     worker.send({ type: "status", id, status: "running" });
@@ -71,7 +100,9 @@ describe("Python execution", () => {
     expect(TestWorker.instances).toHaveLength(2);
   });
   it("stops only the owning run and ignores stale messages", () => {
-    const service = new PythonExecutionService(); const old = callbacks(); const next = callbacks();
+    const service = new PythonExecutionService();
+    const old = callbacks();
+    const next = callbacks();
     const first = service.run({ code: "print(1)", mode: "run" }, old);
     const second = service.run({ code: "print(2)", mode: "run" }, next);
     service.stop(first);

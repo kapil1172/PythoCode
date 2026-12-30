@@ -289,18 +289,79 @@
   --input: var(--border);
   --muted-foreground: oklch(0.46 0.035 295);
 }
+/* Graphite — the default neutral palette. Same design language, light surfaces. */
 :root[data-theme="graphite"] {
-  --background: oklch(0.18 0.004 260);
-  --card: oklch(0.235 0.006 260);
-  --secondary: oklch(0.21 0.006 260);
-  --primary: oklch(0.8 0.13 165);
-  --accent: oklch(0.3 0.035 165);
-  --accent-foreground: oklch(0.9 0.06 165);
-  --ring: var(--primary);
-  --border: oklch(0.34 0.008 260);
+  --background: oklch(0.965 0.004 250);
+  --foreground: oklch(0.24 0.012 250);
+  --card: oklch(0.992 0.002 250);
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--card-foreground);
+  --primary: oklch(0.46 0.09 165);
+  --primary-foreground: oklch(0.985 0.005 165);
+  --secondary: oklch(0.935 0.006 250);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.935 0.006 250);
+  --muted-foreground: oklch(0.46 0.012 250);
+  --muted-blue: oklch(0.88 0.02 200);
+  --accent: oklch(0.92 0.03 165);
+  --accent-foreground: oklch(0.3 0.07 165);
+  --destructive: oklch(0.53 0.19 25);
+  --destructive-foreground: oklch(0.985 0.005 25);
+  --success: oklch(0.47 0.12 155);
+  --success-foreground: oklch(0.985 0.005 155);
+  --warning: oklch(0.72 0.13 75);
+  --warning-foreground: oklch(0.26 0.04 65);
+  --border: oklch(0.86 0.006 250);
   --input: var(--border);
-  --muted-foreground: oklch(0.75 0.012 260);
-  --code-line: oklch(0.27 0.01 260);
+  --ring: oklch(0.5 0.09 165);
+  --code-keyword: oklch(0.42 0.14 285);
+  --code-string: oklch(0.45 0.12 150);
+  --code-number: oklch(0.5 0.14 45);
+  --code-comment: oklch(0.5 0.015 250);
+  --code-function: oklch(0.44 0.12 230);
+  --code-line: oklch(0.93 0.006 250);
+  --sun: oklch(0.82 0.13 85);
+  --sun-deep: oklch(0.62 0.11 80);
+  --snake: oklch(0.62 0.12 160);
+  --welcome-glow: color-mix(in oklch, var(--primary) 12%, transparent);
+}
+/* Graphite Dark — the same neutral system adapted for dark surfaces, not a separate theme. */
+:root[data-theme="graphite-dark"] {
+  --background: oklch(0.17 0.004 250);
+  --foreground: oklch(0.94 0.004 250);
+  --card: oklch(0.225 0.005 250);
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--card-foreground);
+  --primary: oklch(0.76 0.1 165);
+  --primary-foreground: oklch(0.17 0.03 165);
+  --secondary: oklch(0.205 0.004 250);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.24 0.005 250);
+  --muted-foreground: oklch(0.72 0.008 250);
+  --muted-blue: oklch(0.34 0.04 200);
+  --accent: oklch(0.29 0.03 165);
+  --accent-foreground: oklch(0.9 0.05 165);
+  --destructive: oklch(0.68 0.15 25);
+  --destructive-foreground: oklch(0.17 0.03 25);
+  --success: oklch(0.74 0.12 155);
+  --success-foreground: oklch(0.17 0.03 155);
+  --warning: oklch(0.78 0.11 80);
+  --warning-foreground: oklch(0.2 0.03 65);
+  --border: oklch(0.32 0.006 250);
+  --input: var(--border);
+  --ring: oklch(0.76 0.1 165);
+  --code-keyword: oklch(0.78 0.1 285);
+  --code-string: oklch(0.78 0.11 150);
+  --code-number: oklch(0.8 0.11 80);
+  --code-comment: oklch(0.62 0.008 250);
+  --code-function: oklch(0.78 0.09 230);
+  --code-line: oklch(0.26 0.006 250);
+  --sun: oklch(0.78 0.1 85);
+  --sun-deep: oklch(0.55 0.08 80);
+  --snake: oklch(0.66 0.1 160);
+  --welcome-glow: color-mix(in oklch, var(--primary) 12%, transparent);
 }
 .dashboard-hero { background: radial-gradient(ellipse at 100% 80%, color-mix(in oklab, var(--primary) 12%, transparent), transparent 65%), var(--card); }
 .code-orbit { position: relative; min-height: 320px; display: grid; place-items: center; }
@@ -345,10 +406,9 @@ body { background-image: radial-gradient(color-mix(in oklab, var(--primary) 22%,
 .game-card { background-image: linear-gradient(160deg, color-mix(in oklab, var(--primary) 9%, transparent), transparent 55%); }
 .avatar { display: grid; place-items: center; flex-shrink: 0; border-radius: 30%; background: var(--sun); color: #2b2100; font-family: "Fredoka", sans-serif; font-weight: 700; box-shadow: 0 4px 0 var(--sun-deep); }
 /* Motion */
-.page-enter .page-container > * { animation: pop-in .5s cubic-bezier(.2, 1.4, .4, 1) backwards; }
-.page-enter .page-container > :nth-child(2) { animation-delay: .08s; }
-.page-enter .page-container > :nth-child(3) { animation-delay: .16s; }
-.page-enter .page-container > :nth-child(n+4) { animation-delay: .24s; }
+/* Page changes stay visible immediately; only a short settle motion, never a blank frame. */
+.page-enter .page-container > * { animation: page-in .2s ease-out; }
+@keyframes page-in { from { translate: 0 6px; } }
 .lift, section.game-card, [aria-label="Learning summary"] > div { transition: translate .2s, rotate .2s, border-color .2s; }
 .lift:hover, section.game-card:hover, [aria-label="Learning summary"] > div:hover { translate: 0 -5px; rotate: -.5deg; border-color: var(--primary); }
 .quest-cta { position: relative; overflow: hidden; }

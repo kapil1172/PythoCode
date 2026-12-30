@@ -19,15 +19,20 @@ self.__request_input = () => {
     send({ type: "status", status: "running" });
     return text;
   }
-  return new Promise((resolve) => { resolveInput = resolve; });
+  return new Promise((resolve) => {
+    resolveInput = resolve;
+  });
 };
 
 async function getRuntime() {
   if (runtime) return runtime;
   if (loading) return loading;
   loading = loadRuntime();
-  try { return await loading; }
-  finally { loading = undefined; }
+  try {
+    return await loading;
+  } finally {
+    loading = undefined;
+  }
 }
 
 async function loadRuntime() {
@@ -122,7 +127,10 @@ self.onmessage = async ({ data: request }) => {
       await getRuntime();
       self.postMessage({ type: "ready" });
     } catch (error) {
-      self.postMessage({ type: "prepare-error", message: error instanceof Error ? error.message : String(error) });
+      self.postMessage({
+        type: "prepare-error",
+        message: error instanceof Error ? error.message : String(error),
+      });
     }
     return;
   }
@@ -156,6 +164,9 @@ self.onmessage = async ({ data: request }) => {
     }
   } catch (error) {
     const traceback = error instanceof Error ? error.message : String(error);
-    send({ type: "error", error: { kind: runtime ? "python" : "load", message: traceback, traceback } });
+    send({
+      type: "error",
+      error: { kind: runtime ? "python" : "load", message: traceback, traceback },
+    });
   }
 };

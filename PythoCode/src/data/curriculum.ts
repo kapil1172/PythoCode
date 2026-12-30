@@ -1,150 +1,236 @@
 import type { Level, LessonMeta } from "./lesson-types";
 
-const levelOneTitles = [
-  "What is programming, and what is Python?",
-  "Your first program: print()",
-  "Comments",
-  "Variables",
-  "Naming variables",
-  "Basic data types: integers, floats, strings, booleans",
-  "Checking types with type()",
-  "Reading error messages",
-  "Level 1 checkpoint (mixed review)",
+function authored(id: string, title: string, prerequisites: string[], topicId = id): LessonMeta {
+  return { id, title, authored: true, prerequisites, topicId };
+}
+
+function planned(id: string, title: string, prerequisites: string[], topicId = id): LessonMeta {
+  return { id, title, authored: false, prerequisites, topicId };
+}
+
+function authoredChain(
+  prefix: string,
+  items: Array<[string, string]>,
+  firstPrerequisite: string[],
+): LessonMeta[] {
+  return items.map(([id, title], index) => {
+    const prerequisites = index === 0 ? firstPrerequisite : [`${prefix}-${index}`];
+    return authored(id, title, prerequisites);
+  });
+}
+
+function plannedChain(prefix: string, titles: string[], firstPrerequisite: string[]): LessonMeta[] {
+  return titles.map((title, index) => {
+    const id = `${prefix}-${index + 1}`;
+    return planned(id, title, index === 0 ? firstPrerequisite : [`${prefix}-${index}`]);
+  });
+}
+
+/** Level 1 keeps its original nine lesson ids so saved progress stays valid. */
+const level1Lessons: LessonMeta[] = [
+  authored("l1-1", "What is programming, and what is Python?", []),
+  authored("l1-2", "Your first program: print()", ["l1-1"]),
+  authored("l1-3", "Comments", ["l1-2"]),
+  authored("l1-4", "Variables", ["l1-3"]),
+  authored("l1-5", "Naming variables", ["l1-4"]),
+  authored("l1-6", "Basic data types: integers, floats, strings, booleans", ["l1-5"]),
+  authored("l1-7", "Checking types with type()", ["l1-6"]),
+  authored("l1-8", "Reading error messages", ["l1-7"]),
+  authored("l1-9", "Level 1 checkpoint (mixed review)", ["l1-8"]),
 ];
 
-const levelOneLessons: LessonMeta[] = levelOneTitles.map((title, index) => ({
-  id: `l1-${index + 1}`,
-  title,
-  authored: true,
-  prerequisites: index === 0 ? [] : [`l1-${index}`],
-}));
+const level2Lessons = authoredChain(
+  "l2",
+  [
+    ["l2-1", "if statements"],
+    ["l2-2", "elif and else"],
+    ["l2-3", "Nested conditions"],
+    ["l2-4", "Boolean logic"],
+    ["l2-5", "Combining conditions"],
+    ["l2-6", "Practical decision-making"],
+    ["l2-7", "Level 2 checkpoint (decision programs)"],
+  ],
+  ["l1-9"],
+);
 
-function upcoming(id: string, title: string, prerequisites: string[], project = false): LessonMeta {
-  return { id, title, authored: false, prerequisites, ...(project ? { project: true } : {}) };
-}
+const level3Lessons = plannedChain(
+  "l3",
+  [
+    "for loops",
+    "while loops",
+    "range()",
+    "break and continue",
+    "Nested loops",
+    "Loop patterns",
+    "Common loop mistakes",
+    "Level 3 checkpoint (loop programs)",
+  ],
+  ["l2-7"],
+);
+
+const level4Lessons = plannedChain(
+  "l4",
+  [
+    "Strings",
+    "String indexing and slicing",
+    "String methods",
+    "Lists",
+    "List indexing and slicing",
+    "List methods",
+    "Tuples",
+    "Dictionaries",
+    "Sets",
+    "Nested data structures",
+    "Level 4 checkpoint (data structures)",
+  ],
+  ["l3-8"],
+);
+
+const level5Lessons = plannedChain(
+  "l5",
+  [
+    "Defining functions",
+    "Parameters and arguments",
+    "Return values",
+    "Scope",
+    "Default arguments",
+    "Keyword arguments",
+    "Recursion",
+    "Reusable code (checkpoint)",
+  ],
+  ["l4-11"],
+);
+
+const level6Lessons = plannedChain(
+  "l6",
+  [
+    "List comprehensions",
+    "Useful built-in functions",
+    "Sorting",
+    "Lambda expressions",
+    "Iteration patterns",
+    "Modules",
+    "Code organisation",
+    "Level 6 checkpoint",
+  ],
+  ["l5-8"],
+);
+
+const level7Lessons = plannedChain(
+  "l7",
+  [
+    "Exception handling",
+    "Reading and writing files",
+    "Debugging",
+    "Dates and times",
+    "JSON",
+    "Standard library essentials",
+    "Level 7 checkpoint",
+  ],
+  ["l6-8"],
+);
+
+const level8Lessons = plannedChain(
+  "l8",
+  [
+    "Classes and objects",
+    "Constructors",
+    "Attributes",
+    "Methods",
+    "Inheritance",
+    "Encapsulation",
+    "Polymorphism",
+    "Practical OOP",
+    "Level 8 checkpoint",
+  ],
+  ["l7-7"],
+);
+
+const level9Lessons = plannedChain(
+  "l9",
+  [
+    "Iterators and generators",
+    "Decorators",
+    "Context managers",
+    "Type hints",
+    "Virtual environments and packages",
+    "Testing",
+    "APIs",
+    "Advanced Python patterns",
+    "Advanced checkpoint",
+  ],
+  ["l8-9"],
+);
 
 export const LEVELS: Level[] = [
   {
     id: "level-1",
     number: 1,
-    title: "Python Fundamentals",
+    title: "Python Foundations",
     description: "Read, write, and run your first Python programs with confidence.",
-    lessons: levelOneLessons,
+    lessons: level1Lessons,
   },
   {
     id: "level-2",
     number: 2,
-    title: "Working with Data",
-    description: "Combine text and numbers, convert values, and make useful comparisons.",
-    lessons: [
-      upcoming("l2-1", "Strings", ["l1-6"]),
-      upcoming("l2-2", "String operations", ["l2-1"]),
-      upcoming("l2-3", "f-strings", ["l2-2"]),
-      upcoming("l2-4", "Numbers", ["l1-6"]),
-      upcoming("l2-5", "Arithmetic operators", ["l2-4"]),
-      upcoming("l2-6", "User input", ["l2-3"]),
-      upcoming("l2-7", "Type conversion", ["l2-6"]),
-      upcoming("l2-8", "Comparison operators", ["l1-6"]),
-      upcoming("l2-9", "Logical operators", ["l2-8"]),
-      upcoming("l2-10", "Assignment operators", ["l2-5"]),
-    ],
+    title: "Decisions and Logic",
+    description: "Make programs choose different paths based on conditions.",
+    lessons: level2Lessons,
   },
   {
     id: "level-3",
     number: 3,
-    title: "Conditional Statements",
-    description: "Make programs choose different paths based on conditions.",
-    lessons: [
-      upcoming("l3-1", "Making decisions", ["l2-8"]),
-      upcoming("l3-2", "if", ["l3-1"]),
-      upcoming("l3-3", "else", ["l3-2"]),
-      upcoming("l3-4", "elif", ["l3-3"]),
-      upcoming("l3-5", "Combining conditions", ["l2-9", "l3-4"]),
-      upcoming("l3-6", "Nested conditions", ["l3-5"]),
-      upcoming("l3-7", "Practical conditional programs", ["l3-6"]),
-    ],
+    title: "Loops",
+    description: "Repeat work precisely without repeating yourself.",
+    lessons: level3Lessons,
   },
   {
     id: "level-4",
     number: 4,
-    title: "Loops",
-    description: "Repeat work precisely without repeating yourself.",
-    lessons: [
-      upcoming("l4-1", "Introduction to loops", ["l3-7"]),
-      upcoming("l4-2", "for loops", ["l4-1"]),
-      upcoming("l4-3", "range()", ["l4-2"]),
-      upcoming("l4-4", "while loops", ["l4-3"]),
-      upcoming("l4-5", "break", ["l4-4"]),
-      upcoming("l4-6", "continue", ["l4-5"]),
-      upcoming("l4-7", "Nested loops", ["l4-6"]),
-      upcoming("l4-8", "Practical loop exercises", ["l4-7"]),
-    ],
+    title: "Data Structures",
+    description: "Organise related values with strings, lists, tuples, dictionaries, and sets.",
+    lessons: level4Lessons,
   },
   {
     id: "level-5",
     number: 5,
-    title: "Data Structures",
-    description: "Organise related values with lists, tuples, dictionaries, and sets.",
-    lessons: [
-      upcoming("l5-1", "Lists", ["l4-8"]),
-      upcoming("l5-2", "Accessing list elements", ["l5-1"]),
-      upcoming("l5-3", "Modifying lists", ["l5-2"]),
-      upcoming("l5-4", "List methods", ["l5-3"]),
-      upcoming("l5-5", "Tuples", ["l5-4"]),
-      upcoming("l5-6", "Dictionaries", ["l5-5"]),
-      upcoming("l5-7", "Dictionary operations", ["l5-6"]),
-      upcoming("l5-8", "Sets", ["l5-7"]),
-      upcoming("l5-9", "Choosing the right data structure", ["l5-8"]),
-    ],
+    title: "Functions",
+    description: "Give names to reusable pieces of behaviour and build larger programs.",
+    lessons: level5Lessons,
   },
   {
     id: "level-6",
     number: 6,
-    title: "Functions",
-    description: "Give names to reusable pieces of behaviour and build larger programs.",
-    lessons: [
-      upcoming("l6-1", "Introduction to functions", ["l5-9"]),
-      upcoming("l6-2", "Defining and calling functions", ["l6-1"]),
-      upcoming("l6-3", "Parameters and arguments", ["l6-2"]),
-      upcoming("l6-4", "Return values", ["l6-3"]),
-      upcoming("l6-5", "Default parameters", ["l6-4"]),
-      upcoming("l6-6", "Variable scope", ["l6-5"]),
-      upcoming("l6-7", "Breaking programs into functions", ["l6-6"]),
-    ],
+    title: "Writing Better Python",
+    description: "Write shorter, clearer Python with comprehensions, built-ins, and modules.",
+    lessons: level6Lessons,
   },
   {
     id: "level-7",
     number: 7,
-    title: "Intermediate Python",
-    description: "Use Python's wider toolkit and structure programs with objects.",
-    lessons: [
-      upcoming("l7-1", "String manipulation", ["l6-7"]),
-      upcoming("l7-2", "Useful built-in functions", ["l7-1"]),
-      upcoming("l7-3", "Modules and imports", ["l7-2"]),
-      upcoming("l7-4", "Exception handling with try / except", ["l7-3"]),
-      upcoming("l7-5", "Reading and writing files", ["l7-4"]),
-      upcoming("l7-6", "Introduction to object-oriented programming", ["l7-5"]),
-      upcoming("l7-7", "Classes and objects", ["l7-6"]),
-      upcoming("l7-8", "Methods and attributes", ["l7-7"]),
-    ],
+    title: "Practical Python",
+    description: "Handle errors, files, dates, JSON, and the standard library.",
+    lessons: level7Lessons,
   },
   {
     id: "level-8",
     number: 8,
-    title: "Practical Projects",
-    description: "Bring your skills together in five guided, runnable projects.",
-    lessons: [
-      upcoming("l8-1", "Basic calculator", ["l7-8"], true),
-      upcoming("l8-2", "Number guessing game", ["l8-1"], true),
-      upcoming("l8-3", "Quiz app", ["l8-2"], true),
-      upcoming("l8-4", "Simple expense tracker", ["l8-3"], true),
-      upcoming("l8-5", "Text-based adventure", ["l8-4"], true),
-    ],
+    title: "Object-Oriented Programming",
+    description: "Model real problems with classes, objects, inheritance, and polymorphism.",
+    lessons: level8Lessons,
+  },
+  {
+    id: "level-9",
+    number: 9,
+    title: "Advanced Python (optional)",
+    description: "Explore generators, decorators, typing, testing, and APIs when you are ready.",
+    lessons: level9Lessons,
   },
 ];
 
 export const ALL_LESSONS = LEVELS.flatMap((level) => level.lessons);
-export const AUTHORED_LESSONS = LEVELS[0]?.lessons ?? [];
+export const AUTHORED_LESSONS = ALL_LESSONS.filter((lesson) => lesson.authored);
+export const PLANNED_LESSONS = ALL_LESSONS.filter((lesson) => !lesson.authored);
 
 export function getLessonMeta(id: string): LessonMeta | undefined {
   return ALL_LESSONS.find((lesson) => lesson.id === id);
@@ -160,5 +246,11 @@ export function getNextAuthoredLesson(id: string): LessonMeta | undefined {
 }
 
 export function getFirstIncompleteLesson(completedIds: string[]): LessonMeta {
-  return AUTHORED_LESSONS.find((lesson) => !completedIds.includes(lesson.id)) ?? AUTHORED_LESSONS[0]!;
+  return (
+    AUTHORED_LESSONS.find((lesson) => !completedIds.includes(lesson.id)) ?? AUTHORED_LESSONS[0]!
+  );
+}
+
+export function getAuthoredLessonsForLevel(level: Level): LessonMeta[] {
+  return level.lessons.filter((lesson) => lesson.authored);
 }

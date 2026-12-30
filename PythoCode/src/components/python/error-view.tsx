@@ -1,5 +1,5 @@
-import { AlertCircle, ChevronDown, Clock3 } from "lucide-react";
-import { explainPythonError } from "@/lib/python/error-explainer";
+import { AlertCircle, ChevronDown, Clock3, ListChecks } from "lucide-react";
+import { explainPythonError, extractExceptionMessage } from "@/lib/python/error-explainer";
 import type { PythonRunError } from "@/lib/python/types";
 
 export function ErrorView({ error }: { error: PythonRunError }) {
@@ -27,16 +27,28 @@ export function ErrorView({ error }: { error: PythonRunError }) {
     );
   }
 
-  const explanation = explainPythonError(error.traceback ?? error.message);
+  const traceback = error.traceback ?? error.message;
+  const explanation = explainPythonError(traceback);
+  const isCheckFailure = explanation.exception === "AssertionError";
+  const checkMessage = isCheckFailure ? extractExceptionMessage(traceback) : undefined;
   return (
     <div className="border-l-2 border-destructive pl-3" role="alert">
       <div className="flex items-start gap-2 font-medium text-destructive">
-        <AlertCircle className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+        {isCheckFailure ? (
+          <ListChecks className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+        ) : (
+          <AlertCircle className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+        )}
         <span>
-          {explanation.title}
-          {explanation.line ? ` · line ${explanation.line}` : ""}
+          {isCheckFailure ? "Not passing yet" : explanation.title}
+          {explanation.line && !isCheckFailure ? ` · line ${explanation.line}` : ""}
         </span>
       </div>
+      {checkMessage ? (
+        <p className="mt-2 rounded-md bg-secondary px-3 py-2 text-sm font-medium leading-6 text-foreground">
+          {checkMessage}
+        </p>
+      ) : null}
       <p className="mt-2 text-sm leading-6 text-foreground">{explanation.explanation}</p>
       <p className="mt-1 text-sm leading-6 text-muted-foreground">
         <span className="font-medium text-foreground">Try this: </span>
@@ -48,7 +60,7 @@ export function ErrorView({ error }: { error: PythonRunError }) {
           Original Python traceback ({explanation.exception})
         </summary>
         <pre className="output-scroll mt-3 max-h-56 overflow-auto whitespace-pre-wrap rounded-md bg-secondary p-3 font-mono text-xs leading-5 text-muted-foreground">
-          {error.traceback ?? error.message}
+          {traceback}
         </pre>
       </details>
     </div>

@@ -52,9 +52,22 @@ export const lesson: Lesson = {
       prompt: "What will this program print?",
       code: '# print("hidden")\nprint("visible")  # a helpful note',
       options: [
-        { id: "a", text: "visible", feedback: "Correct. The first instruction is commented out, while the second one runs." },
-        { id: "b", text: "hidden\nvisible", feedback: "The # before the first print makes that entire line a comment, so hidden is not printed." },
-        { id: "c", text: "a helpful note", feedback: "The note after # is for a human reader and is not sent to the output." },
+        {
+          id: "a",
+          text: "visible",
+          feedback: "Correct. The first instruction is commented out, while the second one runs.",
+        },
+        {
+          id: "b",
+          text: "hidden\nvisible",
+          feedback:
+            "The # before the first print makes that entire line a comment, so hidden is not printed.",
+        },
+        {
+          id: "c",
+          text: "a helpful note",
+          feedback: "The note after # is for a human reader and is not sent to the output.",
+        },
       ],
       answerId: "a",
       hint: "Find the # symbols and ignore everything they affect.",
@@ -67,9 +80,22 @@ export const lesson: Lesson = {
       title: "What does a comment do?",
       prompt: "Why would you add a comment to a Python program?",
       options: [
-        { id: "a", text: "To explain the code to a human reader", feedback: "Correct. Comments make the purpose of code clearer without changing its behaviour." },
-        { id: "b", text: "To make Python run the line twice", feedback: "Comments do not repeat instructions. Python ignores them completely." },
-        { id: "c", text: "To display a note in the output", feedback: "A comment is not output. Use print() when you want Python to display text." },
+        {
+          id: "a",
+          text: "To explain the code to a human reader",
+          feedback:
+            "Correct. Comments make the purpose of code clearer without changing its behaviour.",
+        },
+        {
+          id: "b",
+          text: "To make Python run the line twice",
+          feedback: "Comments do not repeat instructions. Python ignores them completely.",
+        },
+        {
+          id: "c",
+          text: "To display a note in the output",
+          feedback: "A comment is not output. Use print() when you want Python to display text.",
+        },
       ],
       answerId: "a",
       hint: "Comments are communication between people, not instructions for Python.",
@@ -80,9 +106,13 @@ export const lesson: Lesson = {
       id: "try",
       type: "try",
       title: "Add a useful comment",
-      prompt: "Print exactly Comments help humans and add a comment explaining what the program does.",
-      starterCode: '# Explain this program\nprint("Comments help humans")',
-      tests: 'assert __captured_output.strip() == "Comments help humans", "The active print() must display Comments help humans"\nassert "#" in __user_code, "Add a comment using #"',
+      prompt:
+        "Print exactly Comments help humans and add a comment explaining what the program does. Write both lines yourself.",
+      starterCode: "",
+      placeholder: "# Write your comment here\n# Then print the sentence",
+      syntaxReference: '# this is a comment\nprint("text")',
+      tests:
+        'assert __captured_output.strip() == "Comments help humans", "The active print() must display Comments help humans"\nassert "#" in __user_code, "Add a comment using #"',
       hint: "Start a line with # for the note, then use print() on another line for the output.",
       solution: '# This program displays a short message\nprint("Comments help humans")',
       explanation: "The comment explains the program to a reader. Only print() creates output.",

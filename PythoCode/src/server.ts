@@ -56,7 +56,11 @@ export default {
       const headers = new Headers(normalized.headers);
       headers.set("Cross-Origin-Opener-Policy", "same-origin");
       headers.set("Cross-Origin-Embedder-Policy", "require-corp");
-      return new Response(normalized.body, { status: normalized.status, statusText: normalized.statusText, headers });
+      return new Response(normalized.body, {
+        status: normalized.status,
+        statusText: normalized.statusText,
+        headers,
+      });
     } catch (error) {
       console.error(error);
       return new Response(renderErrorPage(), {

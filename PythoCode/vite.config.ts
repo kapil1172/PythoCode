@@ -20,7 +20,9 @@ export default defineConfig({
     nitro({
       routeRules: {
         "/**": { headers: isolation },
-        "/pyodide/**": { headers: { ...isolation, "Cache-Control": "public, max-age=31536000, immutable" } },
+        "/pyodide/**": {
+          headers: { ...isolation, "Cache-Control": "public, max-age=31536000, immutable" },
+        },
       },
     }),
     viteReact(),

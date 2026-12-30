@@ -8,8 +8,9 @@ import { lesson as l16 } from "./l1-6";
 import { lesson as l17 } from "./l1-7";
 import { lesson as l18 } from "./l1-8";
 import { lesson as l19 } from "./l1-9";
+import { level2Lessons } from "./l2";
 
-export const LESSONS: Lesson[] = [l11, l12, l13, l14, l15, l16, l17, l18, l19];
+export const LESSONS: Lesson[] = [l11, l12, l13, l14, l15, l16, l17, l18, l19, ...level2Lessons];
 
 export function getLesson(id: string): Lesson | undefined {
   return LESSONS.find((lesson) => lesson.id === id);

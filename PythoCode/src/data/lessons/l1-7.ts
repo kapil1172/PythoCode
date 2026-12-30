@@ -36,7 +36,8 @@ export const lesson: Lesson = {
       id: "example-2",
       type: "code",
       title: "Check a variable's value",
-      introduction: "type() can receive a variable. It reports the type of the value that the variable refers to.",
+      introduction:
+        "type() can receive a variable. It reports the type of the value that the variable refers to.",
       code: 'score = 10\nscore_text = "10"\nprint(type(score))\nprint(type(score_text))',
       explanation: [
         "score contains an integer, so type(score) reports int.",
@@ -51,16 +52,30 @@ export const lesson: Lesson = {
       type: "predict",
       title: "Which type will Python report?",
       prompt: "What will this program print?",
-      code: 'value = 2.5\nprint(type(value))',
+      code: "value = 2.5\nprint(type(value))",
       options: [
-        { id: "a", text: "<class 'float'>", feedback: "Correct. The decimal point makes 2.5 a float." },
-        { id: "b", text: "<class 'int'>", feedback: "An int is a whole number. The decimal point in 2.5 makes it a float." },
-        { id: "c", text: "<class 'str'>", feedback: "There are no quotation marks around 2.5, so it is a number rather than a string." },
+        {
+          id: "a",
+          text: "<class 'float'>",
+          feedback: "Correct. The decimal point makes 2.5 a float.",
+        },
+        {
+          id: "b",
+          text: "<class 'int'>",
+          feedback: "An int is a whole number. The decimal point in 2.5 makes it a float.",
+        },
+        {
+          id: "c",
+          text: "<class 'str'>",
+          feedback:
+            "There are no quotation marks around 2.5, so it is a number rather than a string.",
+        },
       ],
       answerId: "a",
       hint: "Look for a decimal point and for quotation marks.",
       solution: "<class 'float'>",
-      explanation: "type() examines the value stored in value and reports float because 2.5 has a decimal point.",
+      explanation:
+        "type() examines the value stored in value and reports float because 2.5 has a decimal point.",
     },
     {
       id: "check",
@@ -68,25 +83,43 @@ export const lesson: Lesson = {
       title: "Read a type result",
       prompt: "What does <class 'str'> tell you?",
       options: [
-        { id: "a", text: "The value is a string, which means text", feedback: "Correct. str is Python's abbreviated name for the string type." },
-        { id: "b", text: "The value is a whole number", feedback: "A whole number has type int. str means string." },
-        { id: "c", text: "The program has a syntax error", feedback: "This is a normal type() result, not an error message." },
+        {
+          id: "a",
+          text: "The value is a string, which means text",
+          feedback: "Correct. str is Python's abbreviated name for the string type.",
+        },
+        {
+          id: "b",
+          text: "The value is a whole number",
+          feedback: "A whole number has type int. str means string.",
+        },
+        {
+          id: "c",
+          text: "The program has a syntax error",
+          feedback: "This is a normal type() result, not an error message.",
+        },
       ],
       answerId: "a",
       hint: "str is short for the type used for text.",
       solution: "The value is a string, which means text",
-      explanation: "type() reports str for text values, whether they contain letters, digits, or spaces.",
+      explanation:
+        "type() reports str for text values, whether they contain letters, digits, or spaces.",
     },
     {
       id: "try",
       type: "try",
       title: "Check your own value",
-      prompt: "Create value = 3.14 and print its type. The output should be <class 'float'>.",
-      starterCode: 'value = 3.14\nprint(type(value))',
-      tests: 'assert __captured_output.strip() == "<class \'float\'>", "Print type(value) for a float value"',
+      prompt:
+        "Create value = 3.14 and print its type. The output should be <class 'float'>. Type both lines yourself.",
+      starterCode: "",
+      placeholder: "# Create value with a decimal number\n# Print its type",
+      syntaxReference: "print(type(value))",
+      tests:
+        'assert __captured_output.strip() == "<class \'float\'>", "Print type(value) for a float value"',
       hint: "Use print(type(value)) with value set to a number containing a decimal point.",
-      solution: 'value = 3.14\nprint(type(value))',
-      explanation: "type() looks at the value 3.14 and reports float. The print() call displays that result.",
+      solution: "value = 3.14\nprint(type(value))",
+      explanation:
+        "type() looks at the value 3.14 and reports float. The print() call displays that result.",
       expectedOutput: "<class 'float'>",
     },
     {

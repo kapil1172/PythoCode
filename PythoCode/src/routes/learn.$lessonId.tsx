@@ -11,7 +11,16 @@ export const Route = createFileRoute("/learn/$lessonId")({
   },
   head: ({ params }) => {
     const lesson = getLesson(params.lessonId);
-    return { meta: [{ title: `${lesson?.title ?? "Lesson"} · PythoCode` }, { name: "description", content: lesson?.description ?? "A structured Python lesson." }, { property: "og:title", content: `${lesson?.title ?? "Lesson"} · PythoCode` }, { property: "og:description", content: lesson?.description ?? "Learn Python by doing." }, { property: "og:type", content: "article" }, { name: "twitter:card", content: "summary" }] };
+    return {
+      meta: [
+        { title: `${lesson?.title ?? "Lesson"} · PythoCode` },
+        { name: "description", content: lesson?.description ?? "A structured Python lesson." },
+        { property: "og:title", content: `${lesson?.title ?? "Lesson"} · PythoCode` },
+        { property: "og:description", content: lesson?.description ?? "Learn Python by doing." },
+        { property: "og:type", content: "article" },
+        { name: "twitter:card", content: "summary" },
+      ],
+    };
   },
   component: LessonRoute,
 });
@@ -20,6 +29,19 @@ function LessonRoute() {
   const { lessonId } = Route.useParams();
   const lesson = getLesson(lessonId);
   const meta = getLessonMeta(lessonId);
-  if (!lesson) return <div className="page-container max-w-3xl"><Clock3 className="size-8 text-muted-foreground" aria-hidden="true" /><h1 className="mt-5 text-2xl font-semibold">{meta?.title ?? "Lesson"} is coming soon</h1><p className="mt-3 text-muted-foreground">This lesson is coming in a later build.</p><Button asChild className="mt-6" variant="outline"><Link to="/learn"><ArrowLeft aria-hidden="true" />Back to curriculum</Link></Button></div>;
+  if (!lesson)
+    return (
+      <div className="page-container max-w-3xl">
+        <Clock3 className="size-8 text-muted-foreground" aria-hidden="true" />
+        <h1 className="mt-5 text-2xl font-semibold">{meta?.title ?? "Lesson"} is coming soon</h1>
+        <p className="mt-3 text-muted-foreground">This lesson is coming in a later build.</p>
+        <Button asChild className="mt-6" variant="outline">
+          <Link to="/learn">
+            <ArrowLeft aria-hidden="true" />
+            Back to curriculum
+          </Link>
+        </Button>
+      </div>
+    );
   return <LessonPlayer key={lesson.id} lesson={lesson} />;
 }

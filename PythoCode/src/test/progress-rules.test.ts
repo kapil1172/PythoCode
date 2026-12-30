@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { calculateStreak, completeLesson, createDefaultProgress, questionXpForResult } from "@/lib/progress/rules";
+import {
+  calculateStreak,
+  completeLesson,
+  createDefaultProgress,
+  questionXpForResult,
+} from "@/lib/progress/rules";
 import { migrateProgress, LocalProgressRepository } from "@/lib/storage/progress-repository";
 import { THEMES } from "@/lib/progress/types";
 
@@ -10,16 +15,29 @@ describe("Learning rules", () => {
     expect(completeLesson(first.state, "l1-1").xpAwarded).toBe(0);
   });
   it("awards 5 XP first try and 2 after a retry or hint", () => {
-    const input = { questionId: "q", lessonId: "l1-1", topic: "Python", correct: true, attemptNumber: 1, usedHint: false };
+    const input = {
+      questionId: "q",
+      lessonId: "l1-1",
+      topic: "Python",
+      correct: true,
+      attemptNumber: 1,
+      usedHint: false,
+    };
     expect(questionXpForResult(createDefaultProgress(), input)).toBe(5);
     expect(questionXpForResult(createDefaultProgress(), { ...input, attemptNumber: 2 })).toBe(2);
     expect(questionXpForResult(createDefaultProgress(), { ...input, usedHint: true })).toBe(2);
     expect(questionXpForResult(createDefaultProgress(), { ...input, correct: false })).toBe(0);
   });
   it("earns a freeze after seven qualified days and spends it on one missed day", () => {
-    const dates = Array.from({ length: 7 }, (_, index) => `2026-12-${String(index + 1).padStart(2, "0")}`);
+    const dates = Array.from(
+      { length: 7 },
+      (_, index) => `2026-12-${String(index + 1).padStart(2, "0")}`,
+    );
     expect(calculateStreak(dates, new Date(2026, 11, 7)).freezes).toBe(1);
-    expect(calculateStreak([...dates, "2026-12-09"], new Date(2026, 11, 9))).toMatchObject({ current: 9, freezes: 0 });
+    expect(calculateStreak([...dates, "2026-12-09"], new Date(2026, 11, 9))).toMatchObject({
+      current: 9,
+      freezes: 0,
+    });
   });
   it("adds 50 chapter XP after all nine Level 1 lessons", () => {
     let state = createDefaultProgress();
