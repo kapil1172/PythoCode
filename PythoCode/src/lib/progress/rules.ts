@@ -17,7 +17,7 @@ import type {
   XpEvent,
 } from "./types";
 
-export const SCHEMA_VERSION = 2;
+export const SCHEMA_VERSION = 3;
 export const DEFAULT_PLAYGROUND_CODE = "";
 export const LESSON_XP = 20;
 export const CHAPTER_XP = 50;

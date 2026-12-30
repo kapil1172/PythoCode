@@ -337,7 +337,7 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
             <h2 className="text-sm font-semibold">Lesson steps</h2>
             <ol className="mt-4 space-y-1">
               {lesson.steps.map((item, index) => {
-                const available = index <= stepIndex || completedSteps.includes(item.id);
+                const available = index <= stepIndex;
                 return (
                   <li key={item.id}>
                     <button

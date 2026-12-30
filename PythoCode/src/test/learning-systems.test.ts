@@ -516,7 +516,7 @@ describe("Storage migration, validation and failure handling", () => {
       completedLessons: { "l1-1": "2026-01-01T00:00:00.000Z" },
       dailyGoal: 20,
     });
-    expect(v1Graphite).toMatchObject({ schemaVersion: 2, theme: "graphite-dark", dailyGoal: 20 });
+    expect(v1Graphite).toMatchObject({ schemaVersion: 3, theme: "graphite-dark", dailyGoal: 20 });
     expect(v1Graphite.welcome?.completed).toBe(false);
     expect(v1Graphite.completedLessons["l1-1"]).toBe("2026-01-01T00:00:00.000Z");
     expect(v1Graphite.mastery).toEqual({});
@@ -527,6 +527,36 @@ describe("Storage migration, validation and failure handling", () => {
     expect(migrateProgress({ schemaVersion: 2, theme: "graphite" }).theme).toBe("graphite");
     expect(migrateProgress({ schemaVersion: 1, theme: "unknown" }).theme).toBe("graphite");
     expect(migrateProgress({ schemaVersion: 1 }).currentLessonId).toBe("l1-1");
+  });
+
+  it("clears legacy demo completions so returning learners must type demonstrations", () => {
+    const migrated = migrateProgress({
+      schemaVersion: 2,
+      theme: "graphite",
+      playgroundCode: 'print("Hello, Python!")\n',
+      completedLessons: { "l1-1": "2026-01-01T00:00:00.000Z" },
+      lessonProgress: {
+        "l1-1": {
+          stepIndex: 6,
+          completedSteps: ["explain", "example", "example-2", "predict", "check", "try"],
+        },
+        "l1-2": { stepIndex: 1, completedSteps: ["example"] },
+      },
+    });
+    expect(migrated.schemaVersion).toBe(3);
+    expect(migrated.completedLessons["l1-1"]).toBe("2026-01-01T00:00:00.000Z");
+    expect(migrated.lessonProgress["l1-1"]).toEqual({
+      stepIndex: 0,
+      completedSteps: ["explain", "predict", "check", "try"],
+    });
+    expect(migrated.lessonProgress["l1-2"]).toEqual({ stepIndex: 0, completedSteps: [] });
+    expect(migrated.playgroundCode).toBe("");
+    expect(
+      migrateProgress({
+        schemaVersion: 2,
+        playgroundCode: 'print("my own playground code")',
+      }).playgroundCode,
+    ).toBe('print("my own playground code")');
   });
 
   it("sanitises malformed nested data instead of crashing or trusting it", () => {
@@ -650,7 +680,7 @@ describe("Storage migration, validation and failure handling", () => {
     window.localStorage.setItem(PROGRESS_STORAGE_KEY, "{ broken json");
     const repo = new LocalProgressRepository();
     const loaded = repo.load();
-    expect(loaded.schemaVersion).toBe(2);
+    expect(loaded.schemaVersion).toBe(3);
     expect(loaded.theme).toBe("graphite");
     expect(repo.lastLoadError).toBeTruthy();
     expect(window.localStorage.getItem(PROGRESS_BACKUP_KEY)).toBe("{ broken json");
@@ -662,7 +692,7 @@ describe("Storage migration, validation and failure handling", () => {
       JSON.stringify({ schemaVersion: 99, theme: "graphite" }),
     );
     const repo = new LocalProgressRepository();
-    expect(repo.load().schemaVersion).toBe(2);
+    expect(repo.load().schemaVersion).toBe(3);
     expect(repo.lastLoadError).toContain("newer version");
     expect(() => repo.import(JSON.stringify({ schemaVersion: 99 }))).toThrow("newer version");
     expect(() => repo.import("not json")).toThrow();

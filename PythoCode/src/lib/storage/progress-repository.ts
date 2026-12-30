@@ -321,6 +321,26 @@ function migrate(value: unknown): ProgressState {
     projects,
   } = raw;
   const sanitizedPlacement = sanitizePlacement(placement);
+  const sanitizedLessonProgress = sanitizeLessonProgress(lessonProgress);
+  const LEGACY_PLAYGROUND_DEFAULT = 'print("Hello, Python!")\n';
+  // v3 makes typed demonstrations mandatory. Legacy Continue clicks marked the prefilled
+  // demos complete, so clear those marks and restart affected lessons at their first step.
+  const legacyDemoIds = new Set(["example", "example-2"]);
+  const lessonProgressV3 =
+    rawVersion < 3
+      ? Object.fromEntries(
+          Object.entries(sanitizedLessonProgress).map(([lessonId, entry]) => {
+            const hadLegacyDemo = entry.completedSteps.some((stepId) => legacyDemoIds.has(stepId));
+            return [
+              lessonId,
+              {
+                stepIndex: hadLegacyDemo ? 0 : entry.stepIndex,
+                completedSteps: entry.completedSteps.filter((stepId) => !legacyDemoIds.has(stepId)),
+              },
+            ];
+          }),
+        )
+      : sanitizedLessonProgress;
   return {
     schemaVersion: SCHEMA_VERSION,
     name: asString(name).slice(0, 80),
@@ -328,7 +348,7 @@ function migrate(value: unknown): ProgressState {
     dailyGoal:
       typeof dailyGoal === "number" && isDailyGoal(dailyGoal) ? dailyGoal : fallback.dailyGoal,
     completedLessons: sanitizeCompletedLessons(completedLessons),
-    lessonProgress: sanitizeLessonProgress(lessonProgress),
+    lessonProgress: lessonProgressV3,
     currentLessonId: asString(currentLessonId) || fallback.currentLessonId,
     xpEvents: sanitizeXpEvents(xpEvents),
     attempts: sanitizeAttempts(attempts),
@@ -341,7 +361,9 @@ function migrate(value: unknown): ProgressState {
       : [],
     playgroundCode:
       typeof playgroundCode === "string"
-        ? playgroundCode.slice(0, 200_000)
+        ? rawVersion < 3 && playgroundCode === LEGACY_PLAYGROUND_DEFAULT
+          ? ""
+          : playgroundCode.slice(0, 200_000)
         : fallback.playgroundCode,
     welcome: sanitizeWelcome(welcome),
     mastery: sanitizeMastery(mastery),
