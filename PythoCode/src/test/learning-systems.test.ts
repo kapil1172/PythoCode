@@ -148,6 +148,29 @@ describe("Curriculum and lesson invariants", () => {
     }
   });
 
+  it("gives every demonstration reference code and an output check or error flag", () => {
+    let demos = 0;
+    for (const lesson of LESSONS) {
+      for (const step of lesson.steps) {
+        if (step.type !== "code") continue;
+        demos += 1;
+        expect(
+          step.code.trim().length,
+          `${lesson.id}:${step.id} needs reference code`,
+        ).toBeGreaterThan(0);
+        expect(
+          step.expectedOutput.length,
+          `${lesson.id}:${step.id} needs expected output`,
+        ).toBeGreaterThan(0);
+        expect(
+          Boolean(step.expectedError),
+          `${lesson.id}:${step.id} error flag must match an error output`,
+        ).toBe(/Error:/.test(step.expectedOutput));
+      }
+    }
+    expect(demos).toBeGreaterThan(0);
+  });
+
   it("starts new playgrounds empty so learners must type code before running", () => {
     expect(createDefaultProgress("graphite").playgroundCode).toBe("");
   });

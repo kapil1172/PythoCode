@@ -30,6 +30,7 @@ export const lesson: Lesson = {
         "The fix is to create the variable before this line, or correct its spelling if it was meant to be another name.",
       ],
       expectedOutput: "NameError: name 'missing_message' is not defined",
+      expectedError: true,
       canTrace: false,
     },
     {

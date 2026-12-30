@@ -29,7 +29,7 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
   const step = lesson.steps[stepIndex] ?? lesson.steps[0]!;
   const completedSteps = state.lessonProgress[lesson.id]?.completedSteps ?? [];
   const requiredComplete =
-    step.type === "predict" || step.type === "check" || step.type === "try"
+    step.type === "predict" || step.type === "check" || step.type === "try" || step.type === "code"
       ? completedSteps.includes(step.id)
       : true;
   const meta = getLessonMeta(lesson.id);
@@ -89,6 +89,13 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
       );
     }
     if (current.type === "code") {
+      // Typed examples are checked against their expected output; intentional-error demos
+      // complete on a real Python error instead.
+      const testCode = current.expectedError
+        ? "pass"
+        : `assert __captured_output.strip() == ${JSON.stringify(current.expectedOutput)}, ${JSON.stringify(
+            `Expected output: ${current.expectedOutput}`,
+          )}`;
       return (
         <div className="space-y-5">
           <div className="flex flex-wrap items-center gap-2">
@@ -97,7 +104,7 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
               Demonstration · type the example
             </span>
             <span className="text-xs text-muted-foreground">
-              Type the example into the editor and run it — nothing here is graded.
+              Type the example and run it to continue — nothing here is graded.
             </span>
           </div>
           <p className="lesson-reading text-muted-foreground">{current.introduction}</p>
@@ -112,6 +119,18 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
           <CodeRunner
             initialCode=""
             resetKey={current.id}
+            testCode={testCode}
+            onTestSuccess={() => markStep(lesson.id, current.id)}
+            onTestError={(error) => {
+              if (
+                current.expectedError &&
+                error.kind !== "load" &&
+                error.kind !== "worker" &&
+                error.kind !== "timeout"
+              ) {
+                markStep(lesson.id, current.id);
+              }
+            }}
             expectedOutput={current.expectedOutput}
             canTrace={current.canTrace}
             placeholder="# Type the example code here, then press Run"
@@ -307,7 +326,7 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
               </div>
               {!requiredComplete ? (
                 <p className="mt-3 text-right text-xs text-muted-foreground">
-                  Answer correctly or pass the exercise to continue.
+                  Type and run the example, answer correctly, or pass the exercise to continue.
                 </p>
               ) : null}
             </section>

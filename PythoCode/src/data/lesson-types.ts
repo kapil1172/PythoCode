@@ -21,6 +21,8 @@ export interface CodeStep extends StepBase {
   code: string;
   explanation: string[];
   expectedOutput: string;
+  /** True when running this example intentionally raises an error (e.g. a NameError demo). */
+  expectedError?: boolean;
   canTrace?: boolean;
 }
 
