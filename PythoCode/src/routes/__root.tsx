@@ -1,6 +1,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Outlet, Link, createRootRouteWithContext, useRouter, HeadContent, Scripts, type ErrorComponentProps } from "@tanstack/react-router";
 import { type ReactNode } from "react";
+import { Analytics } from "@vercel/analytics/react";
 import appCss from "../styles.css?url";
 import { ProgressProvider } from "@/components/learning/progress-provider";
 import { AppShell } from "@/components/layout/app-shell";
@@ -49,7 +50,11 @@ function RootShell({ children }: { children: ReactNode }) {
         <HeadContent />
         <script dangerouslySetInnerHTML={{ __html: `try{const p=JSON.parse(localStorage.getItem("pypath.progress")||"null");const t=p&&p.theme?p.theme:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.classList.toggle("dark",t==="dark"||t==="graphite");document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=(t==="dark"||t==="graphite")?"dark":"light"}catch(e){}` }} />
       </head>
-      <body>{children}<Scripts /></body>
+      <body>
+        {children}
+        <Analytics />
+        <Scripts />
+      </body>
     </html>
   );
 }
