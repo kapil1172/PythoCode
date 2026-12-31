@@ -16,7 +16,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { SettingsDialog } from "./settings-dialog";
 import { totalXp } from "@/lib/progress/rules";
-import { isDarkTheme, pairedTheme, THEMES } from "@/lib/progress/types";
+import { isDarkTheme, pairedTheme } from "@/lib/progress/types";
 import { useProgress } from "@/components/learning/progress-provider";
 import { pythonExecutionService } from "@/lib/python/execution-service";
 
@@ -37,6 +37,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const [settingsOpen, setSettingsOpen] = useState(false);
   useEffect(() => {
     pythonExecutionService.prepare();
+    if (import.meta.env.PROD) void navigator.serviceWorker?.register("/sw.js");
   }, []);
   useEffect(() => {
     const openSettings = () => setSettingsOpen(true);
@@ -44,7 +45,6 @@ export function AppShell({ children }: { children: ReactNode }) {
     return () => window.removeEventListener("pypath:open-settings", openSettings);
   }, []);
   const nextTheme = pairedTheme(state.theme);
-  const nextThemeLabel = THEMES.find((theme) => theme.id === nextTheme)?.label ?? nextTheme;
   const xp = totalXp(state);
 
   const nav = (mobile = false) => (
@@ -102,10 +102,10 @@ export function AppShell({ children }: { children: ReactNode }) {
             variant="ghost"
             className="w-full justify-start"
             onClick={() => setTheme(nextTheme)}
-            aria-label={`Switch to ${nextThemeLabel} theme`}
+            aria-label={isDarkTheme(state.theme) ? "Switch to light mode" : "Switch to dark mode"}
           >
             {isDarkTheme(state.theme) ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
-            <span>{nextThemeLabel}</span>
+            <span>{isDarkTheme(state.theme) ? "Light mode" : "Dark mode"}</span>
           </Button>
           <Button
             variant="ghost"
@@ -126,11 +126,13 @@ export function AppShell({ children }: { children: ReactNode }) {
             PythoCode
           </Link>
           <div className="flex items-center gap-1">
+            <Button asChild variant="ghost" size="icon-sm"><Link to="/review" aria-label="Review"><BookOpenCheck aria-hidden="true" /></Link></Button>
+            <Button asChild variant="ghost" size="icon-sm"><Link to="/profile" aria-label="Profile and course"><User aria-hidden="true" /></Link></Button>
             <Button
               variant="ghost"
               size="icon-sm"
               onClick={() => setTheme(nextTheme)}
-              aria-label={`Switch to ${nextThemeLabel} theme`}
+              aria-label={isDarkTheme(state.theme) ? "Switch to light mode" : "Switch to dark mode"}
             >
               {isDarkTheme(state.theme) ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
             </Button>

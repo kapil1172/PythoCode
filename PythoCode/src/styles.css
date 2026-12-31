@@ -375,7 +375,7 @@
 .orbit-dot { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: var(--primary); top: 23%; right: 24%; }
 .is-paused .orbit-core, .is-paused .orbit-chip { animation-play-state: paused; }
 @keyframes code-float { to { translate: 0 -12px; } }
-@media (max-width: 639px) { .code-orbit { min-height: 190px; margin-top: -5px; } .orbit-ring-outer { width: 180px; height: 180px; } .orbit-ring-inner { width: 130px; height: 130px; } .orbit-core { width: 75px; height: 75px; border-radius: 22px; } .orbit-chip-one { top: 12%; left: 15%; } .orbit-chip-two { bottom: 12%; right: 15%; } }
+@media (max-width: 639px) { .code-orbit { display: none !important; min-height: 190px; margin-top: -5px; } .orbit-ring-outer { width: 180px; height: 180px; } .orbit-ring-inner { width: 130px; height: 130px; } .orbit-core { width: 75px; height: 75px; border-radius: 22px; } .orbit-chip-one { top: 12%; left: 15%; } .orbit-chip-two { bottom: 12%; right: 15%; } }
 @media (prefers-reduced-motion: reduce) { .orbit-core, .orbit-chip { animation: none; } .hero-motion-toggle { display: none; } }
 
 /* Game layer */
@@ -430,3 +430,6 @@ body { background-image: radial-gradient(color-mix(in oklab, var(--primary) 22%,
 .bar { border-radius: 10px 10px 4px 4px; background: var(--primary); transform-origin: bottom; animation: grow .7s cubic-bezier(.2, 1.4, .4, 1) backwards; }
 .bar[data-goal="true"] { background: var(--snake); }
 @keyframes grow { from { scale: 1 0; } }
+
+.lesson-path > li { position: relative; }
+.lesson-path > li:not(:last-child)::after { content: ""; position: absolute; left: 2.1rem; top: 100%; height: 1.4rem; border-left: 4px dotted color-mix(in oklab, var(--primary) 55%, transparent); }

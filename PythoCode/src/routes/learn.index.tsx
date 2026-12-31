@@ -155,7 +155,7 @@ function LearnPage() {
                   {levelDone}/{authoredLessons.length} done
                 </span>
               </div>
-              <ol className="space-y-3">
+              <ol className="lesson-path space-y-4">
                 {level.lessons.map((lesson, index) => {
                   const completed = Boolean(state.completedLessons[lesson.id]);
                   const mastered = state.mastery[lesson.id]?.level === "mastered";

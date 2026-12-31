@@ -62,12 +62,28 @@ function HomePage() {
   const projectsDone = PROJECTS.filter((project) => state.projects[project.id]?.completedAt).length;
   const allDone = count >= AUTHORED_LESSONS.length;
 
+  if (state.course === "csharp") {
+    const done = Object.keys(state.completedLessons).filter((id) => id.startsWith("cs")).length;
+    return (
+      <div className="page-container max-w-6xl">
+        <section className="quest-hero p-6 sm:p-10">
+          <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">{state.name ? `Welcome back, ${state.name}.` : "Learn C#."}</h1>
+          <p className="mt-4 text-lg font-bold">{done ? `${done} C# lesson${done > 1 ? "s" : ""} completed.` : "Your first C# lesson is ready."}</p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link className="quest-cta" to="/learn">{done ? "Continue C#" : "Start C#"}<ArrowRight aria-hidden="true" /></Link>
+            <Button asChild variant="secondary" size="lg"><Link to="/profile">Switch course</Link></Button>
+          </div>
+        </section>
+      </div>
+    );
+  }
+
   return (
     <div className="page-container max-w-6xl">
       <div className="mb-4">
         <PythonReadiness />
       </div>
-      <section className="quest-hero relative isolate grid overflow-hidden sm:grid-cols-[1.2fr_0.8fr]">
+      <section className="quest-hero relative isolate grid grid-cols-[minmax(0,1fr)] overflow-hidden sm:grid-cols-[1.2fr_0.8fr]">
         <div className="relative z-10 p-6 sm:p-10">
           <h1 className="max-w-lg text-4xl font-semibold tracking-tight sm:text-5xl">
             {state.name
@@ -96,7 +112,7 @@ function HomePage() {
           </div>
           {!state.name ? (
             <form
-              className="mt-7 flex max-w-sm gap-2"
+              className="mt-7 flex max-w-sm flex-wrap gap-2"
               onSubmit={(event) => {
                 event.preventDefault();
                 if (nameDraft.trim()) setName(nameDraft.trim());
