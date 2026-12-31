@@ -11,6 +11,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { useProgress } from "@/components/learning/progress-provider";
+import { CSharpCourse } from "@/components/learning/csharp-course";
 import { questionsForLesson } from "@/data/assessment";
 import { AUTHORED_LESSONS, LEVELS, getLessonMeta } from "@/data/curriculum";
 import type { LessonMeta } from "@/data/lesson-types";
@@ -47,6 +48,8 @@ function LearnPage() {
         <p className="text-muted-foreground">Loading your lessons…</p>
       </div>
     );
+
+  if (state.course === "csharp") return <CSharpCourse />;
 
   const doneCount = (lesson: LessonMeta) => isLessonDone(state, lesson.id);
   const completedCount = AUTHORED_LESSONS.filter(doneCount).length;

@@ -19,11 +19,13 @@ import {
   restartLesson as restartLessonRules,
   setLessonPosition,
   setProjectCode as setProjectCodeRules,
+  skipLessons as skipLessonsRules,
   toggleProjectMilestone as toggleProjectMilestoneRules,
   type AssessmentEntry,
 } from "@/lib/progress/rules";
 import { isDarkTheme } from "@/lib/progress/types";
 import type {
+  Course,
   MasterySource,
   PlacementResult,
   ProgressState,
@@ -38,6 +40,8 @@ interface ProgressContextValue {
   setName(name: string): void;
   finishWelcome(motivation: string, experience: string, dailyGoal: 20 | 50 | 100): void;
   setTheme(theme: Theme): void;
+  setCourse(course: Course): void;
+  skipLessons(lessonIds: string[]): void;
   setDailyGoal(goal: 20 | 50 | 100): void;
   setPlaygroundCode(code: string): void;
   setPosition(lessonId: string, stepIndex: number): void;
@@ -121,6 +125,12 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       },
       setTheme: (theme) => {
         commit((previous) => ({ ...previous, theme }));
+      },
+      setCourse: (course) => {
+        commit((previous) => ({ ...previous, course }));
+      },
+      skipLessons: (lessonIds) => {
+        commit((previous) => skipLessonsRules(previous, lessonIds));
       },
       setDailyGoal: (dailyGoal) => {
         commit((previous) => ({ ...previous, dailyGoal }));

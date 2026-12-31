@@ -1,5 +1,6 @@
 import {
   createDefaultProgress,
+  isCourse,
   isDailyGoal,
   isValidDateKey,
   localDateKey,
@@ -304,6 +305,7 @@ function migrate(value: unknown): ProgressState {
   const fallback = createDefaultProgress(theme);
   const {
     name,
+    course,
     dailyGoal,
     completedLessons,
     lessonProgress,
@@ -345,6 +347,7 @@ function migrate(value: unknown): ProgressState {
     schemaVersion: SCHEMA_VERSION,
     name: asString(name).slice(0, 80),
     theme,
+    course: isCourse(course) ? course : fallback.course,
     dailyGoal:
       typeof dailyGoal === "number" && isDailyGoal(dailyGoal) ? dailyGoal : fallback.dailyGoal,
     completedLessons: sanitizeCompletedLessons(completedLessons),

@@ -1,6 +1,7 @@
 import { AUTHORED_LESSONS, LEVELS, getLessonMeta, getNextAuthoredLesson } from "@/data/curriculum";
 import { DEFAULT_THEME } from "./types";
 import type {
+  Course,
   DailyGoal,
   MasteryLevel,
   MasterySource,
@@ -28,6 +29,7 @@ export function createDefaultProgress(theme: Theme = DEFAULT_THEME): ProgressSta
     schemaVersion: SCHEMA_VERSION,
     name: "",
     theme,
+    course: "python",
     dailyGoal: 50,
     completedLessons: {},
     lessonProgress: {},
@@ -305,6 +307,20 @@ export function restartLesson(state: ProgressState, lessonId: string): ProgressS
     ...state,
     lessonProgress: { ...state.lessonProgress, [lessonId]: { stepIndex: 0, completedSteps: [] } },
   };
+}
+
+/** Marks lessons as completed after a skip-ahead test, without awarding lesson XP. */
+export function skipLessons(state: ProgressState, lessonIds: string[]): ProgressState {
+  const newIds = lessonIds.filter((id) => id && !state.completedLessons[id]);
+  if (newIds.length === 0) return state;
+  const timestamp = new Date().toISOString();
+  const completedLessons = { ...state.completedLessons };
+  for (const id of newIds) completedLessons[id] = timestamp;
+  return { ...state, completedLessons };
+}
+
+export function isCourse(value: unknown): value is Course {
+  return value === "python" || value === "csharp";
 }
 
 export function isLessonMastered(state: ProgressState, lessonId: string): boolean {

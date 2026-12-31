@@ -11,7 +11,7 @@ export const Route = createFileRoute("/profile")({
 });
 
 function ProfilePage() {
-  const { state, loaded } = useProgress();
+  const { state, loaded, setCourse } = useProgress();
   if (!loaded)
     return (
       <div className="page-container max-w-4xl">
@@ -86,6 +86,33 @@ function ProfilePage() {
           </div>
         ))}
       </div>
+
+      <section className="mt-6">
+        <h2 className="text-xl font-semibold">Course</h2>
+        <p className="mt-1 text-sm text-muted-foreground">
+          Choose what the Learn page teaches you. Progress is kept for both courses.
+        </p>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {(
+            [
+              ["python", "Python"],
+              ["csharp", "C#"],
+            ] as const
+          ).map(([id, label]) => (
+            <button
+              key={id}
+              type="button"
+              aria-pressed={state.course === id}
+              onClick={() => setCourse(id)}
+              className={`game-card px-6 py-3 font-semibold transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring ${
+                state.course === id ? "ring-2 ring-primary" : "hover:bg-secondary"
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      </section>
 
       <section className="game-card mt-6 p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">

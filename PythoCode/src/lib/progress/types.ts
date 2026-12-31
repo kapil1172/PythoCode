@@ -32,6 +32,7 @@ export function pairedTheme(theme: Theme): Theme {
   }
 }
 export type DailyGoal = 20 | 50 | 100;
+export type Course = "python" | "csharp";
 
 export interface LessonProgress {
   stepIndex: number;
@@ -115,6 +116,7 @@ export interface ProgressState {
   schemaVersion: number;
   name: string;
   theme: Theme;
+  course: Course;
   dailyGoal: DailyGoal;
   completedLessons: Record<string, string>;
   lessonProgress: Record<string, LessonProgress>;
